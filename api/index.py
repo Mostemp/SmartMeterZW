@@ -5,15 +5,17 @@ import random
 import time
 import os
 import math
+import hmac
+from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 CORS(app)
 
 if os.environ.get('VERCEL'):
-    DATABASE = '/tmp/smartmeter.db'
+    DATABASE = os.environ.get('SMARTMETER_DATABASE', '/tmp/smartmeter.db')
 else:
     BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    DATABASE = os.path.join(BASE_DIR, 'smartmeter.db')
+    DATABASE = os.environ.get('SMARTMETER_DATABASE', os.path.join(BASE_DIR, 'smartmeter.db'))
 
 ZIG_EXCHANGE_RATE = 25.0
 
@@ -229,6 +231,66 @@ def get_user_by_request():
         return dict(user) if user else None
     except Exception:
         return None
+
+@app.route('/api/login', methods=['POST'])
+def login():
+    data = request.get_json(silent=True) or {}
+    meter_number = str(data.get('meter_number', '')).strip()
+    password = str(data.get('password', ''))
+    if not meter_number or not password:
+        return jsonify({"success": False, "message": "Meter number and password are required."}), 400
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT id, username, meter_number, password FROM users WHERE meter_number = ?", (meter_number,))
+    user = cursor.fetchone()
+    if not user:
+        conn.close()
+        return jsonify({"success": False, "message": "Invalid meter number or password."}), 401
+
+    stored_password = user["password"]
+    is_hashed = stored_password.startswith(("pbkdf2:", "scrypt:"))
+    valid = check_password_hash(stored_password, password) if is_hashed else hmac.compare_digest(
+        stored_password.encode('utf-8'), password.encode('utf-8')
+    )
+    if not valid:
+        conn.close()
+        return jsonify({"success": False, "message": "Invalid meter number or password."}), 401
+
+    if not is_hashed:
+        cursor.execute("UPDATE users SET password = ? WHERE id = ?", (generate_password_hash(password), user["id"]))
+        conn.commit()
+    conn.close()
+    return jsonify({"success": True, "meter_number": user["meter_number"], "name": user["username"]})
+
+@app.route('/api/register', methods=['POST'])
+def register():
+    data = request.get_json(silent=True) or {}
+    meter_number = str(data.get('meter_number', '')).strip()
+    name = str(data.get('name', '')).strip()
+    phone = str(data.get('phone', '')).strip()
+    password = str(data.get('password', ''))
+    if not all((meter_number, name, phone, password)):
+        return jsonify({"success": False, "message": "Meter number, name, cell number and password are required."}), 400
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT 1 FROM users WHERE meter_number = ?", (meter_number,))
+    if cursor.fetchone():
+        conn.close()
+        return jsonify({"success": False, "message": "An account already exists for this meter number."}), 409
+
+    try:
+        cursor.execute(
+            "INSERT INTO users (username, password, meter_number, last_updated, phone) VALUES (?, ?, ?, ?, ?)",
+            (name, generate_password_hash(password), meter_number, time.time(), phone)
+        )
+        conn.commit()
+    except sqlite3.IntegrityError:
+        conn.close()
+        return jsonify({"success": False, "message": "An account with these details already exists."}), 409
+    conn.close()
+    return jsonify({"success": True, "meter_number": meter_number, "name": name}), 201
 
 @app.route('/api/tariffs', methods=['GET'])
 def get_tariffs_catalog():

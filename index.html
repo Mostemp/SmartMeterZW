@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -154,21 +154,6 @@
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--primary-dark);
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      background: #36B37E;
-      border-radius: 50%;
-      box-shadow: 0 0 0 3px rgba(54, 179, 126, 0.3);
-      animation: pulse 2s infinite ease-in-out;
-    }
-
-    @keyframes pulse {
-      0% { transform: scale(0.9); opacity: 0.8; }
-      50% { transform: scale(1.15); opacity: 1; }
-      100% { transform: scale(0.9); opacity: 0.8; }
     }
 
     .app-wrapper {
@@ -588,6 +573,7 @@
       justify-content: space-between;
       animation: fadeIn 0.3s ease;
     }
+    .meter-verified-chip[hidden] { display: none; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(-4px); }
@@ -1122,6 +1108,509 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    body:not(.authenticated) > .top-bar,
+    body:not(.authenticated) > header {
+      display: none;
+    }
+
+    #authView {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 36px 24px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 18% 82%, rgba(0, 135, 90, 0.12), transparent 34%),
+        linear-gradient(135deg, #f8faf9 0%, #edf3f0 100%);
+    }
+
+    body.authenticated #authView,
+    body:not(.authenticated) .app-wrapper {
+      display: none;
+    }
+
+    body.authenticated .app-wrapper {
+      display: flex;
+    }
+
+    .auth-shell {
+      width: min(100%, 1020px);
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      background: var(--surface);
+      border: 1px solid rgba(9, 30, 66, 0.08);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(9, 30, 66, 0.13);
+    }
+
+    .auth-story {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 42px;
+      overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(ellipse at 90% 15%, rgba(0, 184, 217, 0.34), transparent 32%),
+        linear-gradient(150deg, #091e42 8%, #0b493d 100%);
+    }
+
+    .auth-story::after {
+      content: "";
+      position: absolute;
+      width: 290px;
+      height: 290px;
+      right: -120px;
+      bottom: 75px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(255,255,255,.035), 0 0 0 58px rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+
+    .auth-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .auth-brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      padding: 5px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.12);
+    }
+
+    .auth-brand strong {
+      display: block;
+      font: 700 1.2rem var(--font-heading);
+      letter-spacing: -.02em;
+    }
+
+    .auth-brand span {
+      display: block;
+      margin-top: 2px;
+      color: #b7d5ca;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .auth-story-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 380px;
+      padding: 42px 0;
+    }
+
+    .auth-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      color: #a7e6cc;
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .auth-story h1 {
+      max-width: 360px;
+      margin-bottom: 16px;
+      font: 700 clamp(2.2rem, 4vw, 3.25rem)/1.04 var(--font-heading);
+      letter-spacing: -.045em;
+    }
+
+    .auth-story-copy p {
+      max-width: 345px;
+      color: #d3e2dd;
+      font-size: .97rem;
+      line-height: 1.75;
+    }
+
+    .auth-story-foot {
+      position: relative;
+      z-index: 1;
+      color: #b7d5ca;
+      font-size: .78rem;
+    }
+
+    .auth-story-foot strong {
+      color: #fff;
+    }
+
+    .auth-panel {
+      align-self: center;
+      width: 100%;
+      max-width: 470px;
+      margin: 0 auto;
+      padding: 48px 52px;
+    }
+
+    .auth-panel h2 {
+      margin-bottom: 8px;
+      color: var(--dark);
+      font: 700 1.9rem/1.15 var(--font-heading);
+      letter-spacing: -.035em;
+    }
+
+    .auth-panel-intro {
+      margin-bottom: 26px;
+      color: var(--text-sub);
+      font-size: .9rem;
+      line-height: 1.55;
+    }
+
+    .auth-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 26px;
+      border: 1px solid #e6ebe8;
+      border-radius: 11px;
+      background: #f5f7f6;
+    }
+
+    .auth-switch button {
+      min-height: 40px;
+      border: 0;
+      border-radius: 8px;
+      color: var(--text-sub);
+      background: transparent;
+      font: 600 .84rem var(--font-body);
+      cursor: pointer;
+    }
+
+    .auth-switch button.active {
+      color: var(--dark);
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(9,30,66,.11);
+    }
+
+    .auth-form .field-group {
+      margin-bottom: 17px;
+    }
+
+    .auth-form label {
+      display: block;
+      margin-bottom: 7px;
+      color: #344563;
+      font-size: .78rem;
+      font-weight: 650;
+    }
+
+    .auth-form input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border: 1px solid #cbd4d0;
+      border-radius: 9px;
+      outline: none;
+      color: var(--text-main);
+      background: #fff;
+      font: 500 .9rem var(--font-body);
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .auth-form input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0,135,90,.13);
+    }
+
+    .auth-submit {
+      width: 100%;
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 7px;
+      border: 0;
+      border-radius: 9px;
+      color: #fff;
+      background: var(--primary);
+      font: 700 .9rem var(--font-body);
+      cursor: pointer;
+      transition: background .18s ease, transform .18s ease;
+    }
+
+    .auth-submit:hover:not(:disabled) {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .auth-submit:focus-visible,
+    .auth-switch button:focus-visible,
+    .logout-button:focus-visible {
+      outline: 3px solid rgba(0,135,90,.35);
+      outline-offset: 3px;
+    }
+
+    .auth-submit:disabled {
+      opacity: .68;
+      cursor: wait;
+    }
+
+    .auth-message {
+      min-height: 22px;
+      margin: 0 0 12px;
+      font-size: .82rem;
+      line-height: 1.4;
+    }
+
+    .auth-message.error { color: #bf2600; }
+    .auth-message.success { color: var(--primary-dark); }
+
+    .auth-assurance {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 19px;
+      color: var(--text-faint);
+      font-size: .73rem;
+    }
+
+    .logout-button {
+      padding: 8px 13px;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      color: var(--dark);
+      background: #fff;
+      font: 600 .8rem var(--font-body);
+      cursor: pointer;
+    }
+
+    .dashboard-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 2px 2px 0;
+    }
+
+    .dashboard-eyebrow,
+    .view-eyebrow {
+      margin-bottom: 7px;
+      color: var(--primary-dark);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .dashboard-heading h2 {
+      color: var(--dark);
+      font: 700 clamp(1.7rem, 3vw, 2.25rem)/1.1 var(--font-heading);
+      letter-spacing: -.035em;
+    }
+
+    .dashboard-heading-copy {
+      margin-top: 8px;
+      color: var(--text-sub);
+      font-size: .88rem;
+      line-height: 1.5;
+    }
+
+    .dashboard-secure-note {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1px solid rgba(0, 135, 90, .2);
+      border-radius: 8px;
+      color: var(--primary-dark);
+      background: #f3fbf7;
+      font-size: .76rem;
+      font-weight: 650;
+    }
+
+    .dashboard-secure-note svg { width: 16px; height: 16px; }
+
+    .dashboard-navigation {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--card-border);
+      scrollbar-width: thin;
+      scrollbar-color: #b7c8bf transparent;
+    }
+
+    .dashboard-nav-tab {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 0 16px;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      color: var(--text-sub);
+      background: transparent;
+      font: 650 .86rem var(--font-body);
+      cursor: pointer;
+      transition: color .18s ease, border-color .18s ease, background .18s ease;
+    }
+
+    .dashboard-nav-tab svg { width: 17px; height: 17px; }
+    .dashboard-nav-tab:hover { color: var(--primary-dark); background: rgba(0, 135, 90, .045); }
+    .dashboard-nav-tab.active { color: var(--primary-dark); border-bottom-color: var(--primary); }
+    .dashboard-nav-tab:focus-visible,
+    .overview-recharge-button:focus-visible,
+    .overview-recharge-secondary:focus-visible,
+    .overview-history-link:focus-visible {
+      outline: 3px solid rgba(0, 135, 90, .32);
+      outline-offset: 3px;
+      border-radius: 5px;
+    }
+
+    .dashboard-panel { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .dashboard-panel[hidden] { display: none !important; }
+    .view-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+    .view-heading h3 { color: var(--dark); font: 700 1.45rem/1.2 var(--font-heading); letter-spacing: -.025em; }
+    .view-heading > p { max-width: 390px; color: var(--text-sub); font-size: .82rem; line-height: 1.55; text-align: right; }
+    .overview-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(260px, .75fr); gap: 20px; align-items: stretch; }
+    .overview-layout .account-telemetry-card { height: 100%; }
+    .overview-next-step { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; border-radius: var(--radius-lg); color: #fff; background: linear-gradient(145deg, #091e42 0%, #0c493e 100%); box-shadow: var(--shadow-card); }
+    .overview-action-icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 19px; border: 1px solid rgba(255,255,255,.2); border-radius: 11px; color: #a7e6cc; background: rgba(255,255,255,.09); }
+    .overview-action-icon svg { width: 20px; height: 20px; }
+    .overview-action-kicker { margin-bottom: 7px; color: #a7e6cc; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .overview-next-step h3 { max-width: 240px; color: #fff; font: 700 1.25rem/1.2 var(--font-heading); letter-spacing: -.02em; }
+    .overview-next-step > p:not(.overview-action-kicker) { margin-top: 10px; color: #d3e2dd; font-size: .79rem; line-height: 1.6; }
+    .overview-recharge-button { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 44px; margin-top: 22px; padding: 0 14px; border: 0; border-radius: 8px; color: #073b2e; background: #a7e6cc; font: 700 .82rem var(--font-body); cursor: pointer; transition: background .18s ease, transform .18s ease; }
+    .overview-recharge-button:hover { background: #c6f2dd; transform: translateY(-1px); }
+    .overview-recharge-button svg { width: 17px; height: 17px; }
+    .overview-recharge-secondary { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 42px; margin-top: 9px; padding: 0 13px; border: 1px solid rgba(224, 238, 233, .55); border-radius: 8px; color: #f0f7f4; background: rgba(255,255,255,.07); font: 650 .79rem var(--font-body); text-align: left; cursor: pointer; transition: background .18s ease, border-color .18s ease; }
+    .overview-recharge-secondary:hover { border-color: rgba(224, 238, 233, .85); background: rgba(255,255,255,.13); }
+    .overview-recharge-secondary svg { width: 16px; height: 16px; color: #a7e6cc; }
+    .overview-history-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 13px; padding: 3px 0; border: 0; color: #e0eee9; background: transparent; font: 600 .75rem var(--font-body); cursor: pointer; }
+    .overview-history-link:hover { color: #fff; }
+    .overview-history-link svg { width: 15px; height: 15px; }
+    .recharge-target-notice { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; padding: 12px 15px; border: 1px solid rgba(0, 135, 90, .2); border-radius: 9px; color: #124d3b; background: #f1faf5; font-size: .82rem; line-height: 1.5; }
+    .recharge-target-notice[hidden] { display: none !important; }
+    .recharge-target-notice strong { display: block; color: #0c493e; }
+    .recharge-target-notice button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 7px; padding: 8px 12px; border: 1px solid rgba(0, 135, 90, .45); border-radius: 7px; color: #075c42; background: #fff; box-shadow: 0 1px 2px rgba(9, 30, 66, .08); font: 700 .76rem var(--font-body); cursor: pointer; }
+    .recharge-target-notice button svg { width: 15px; height: 15px; }
+    .recharge-target-notice button:hover { background: #e8f7ef; }
+    .meter-lookup-status { min-height: 1.2em; margin-top: 7px; color: var(--text-sub); font-size: .76rem; line-height: 1.45; }
+    .meter-lookup-status:empty { display: none; }
+    .meter-lookup-status.error { color: #ae2e24; }
+    .meter-lookup-status.success { color: #087443; }
+    .meter-lookup-status.pending { color: #5e6c84; }
+    .btn-purchase-direct:disabled { opacity: .58; cursor: not-allowed; transform: none; }
+    .recharge-layout { width: min(100%, 940px); margin: 0 auto; }
+    .recharge-layout .glass-card { width: 100%; }
+    .tariff-schedule-layout,
+    .transactions-layout { width: 100%; }
+    .tariff-table-scroll { width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+    .tariff-table { min-width: 620px; }
+    .dashboard-panel .tariff-tabs-container,
+    .dashboard-panel .metric-ribbon { margin-bottom: 0; }
+
+    @media (max-width: 760px) {
+      .dashboard-heading { align-items: flex-start; }
+      .dashboard-secure-note { display: none; }
+      .overview-layout { grid-template-columns: 1fr; }
+      .overview-next-step { order: -1; }
+      .view-heading { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .view-heading > p { text-align: left; }
+      .dashboard-panel { gap: 16px; }
+      .recharge-target-notice { align-items: stretch; flex-direction: column; gap: 10px; }
+      .recharge-target-notice button { width: 100%; min-height: 44px; }
+      .recharge-layout .field-label { align-items: flex-start; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+      .recharge-layout .field-hint { display: block; max-width: 100%; line-height: 1.4; }
+    }
+
+    @media (max-width: 520px) {
+      .dashboard-nav-tab { min-height: 46px; padding: 0 13px; font-size: .8rem; }
+      .dashboard-navigation { gap: 3px; margin-right: -2px; }
+      .overview-next-step { padding: 18px; }
+      .overview-action-icon { margin-bottom: 12px; }
+      .overview-next-step > p:not(.overview-action-kicker) { margin-top: 7px; }
+      .overview-recharge-button { margin-top: 15px; }
+      .overview-recharge-secondary { min-height: 44px; }
+      .view-heading h3 { font-size: 1.3rem; }
+      .app-wrapper { padding: 26px 16px 42px; gap: 22px; }
+      .header-container { padding: 10px 16px; gap: 10px; }
+      .brand-section { gap: 9px; }
+      .brand-logo-img { width: 38px; height: 38px; }
+      .brand-titles h1 { font-size: 1.08rem; }
+      .brand-titles p { font-size: .62rem; }
+      .header-actions { gap: 8px; }
+      .system-status-indicator { max-width: 122px; padding: 5px 8px; font-size: .64rem; line-height: 1.25; text-align: center; }
+      #signedInName { display: none; }
+      .logout-button { padding: 7px 9px; font-size: .73rem; }
+      .glass-card { padding: 22px 18px; }
+    }
+
+    @media (max-width: 420px) {
+      .top-bar { display: none; }
+      .system-status-indicator { display: none; }
+    }
+
+    @media (max-width: 760px) {
+      #authView {
+        min-height: 100vh;
+        padding: 18px 14px;
+      }
+
+      .auth-shell {
+        max-width: 480px;
+        min-height: 0;
+        grid-template-columns: 1fr;
+        border-radius: 18px;
+      }
+
+      .auth-story {
+        min-height: 220px;
+        padding: 24px;
+      }
+
+      .auth-story-copy {
+        padding: 28px 0 10px;
+      }
+
+      .auth-story h1 {
+        max-width: 350px;
+        margin-bottom: 9px;
+        font-size: 2rem;
+      }
+
+      .auth-story-copy p {
+        font-size: .86rem;
+      }
+
+      .auth-story-foot {
+        display: none;
+      }
+
+      .auth-panel {
+        padding: 30px 24px;
+      }
+
+      .auth-panel h2 {
+        font-size: 1.65rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      #authView { padding: 0; }
+      .auth-shell { min-height: 100vh; border: 0; border-radius: 0; }
+      .auth-story { min-height: 205px; padding: 21px 22px; }
+      .auth-panel { padding: 26px 22px; }
+    }
   </style>
 </head>
 <body>
@@ -1150,303 +1639,107 @@
       </a>
       <div class="header-actions">
         <div class="system-status-indicator">
-          <div class="live-dot"></div>
           <span>Direct OTA Crediting Active</span>
         </div>
+        <span id="signedInName" style="font-size:.82rem; font-weight:600; color:var(--text-sub);"></span>
+        <button class="logout-button" type="button" onclick="logout()">Log out</button>
       </div>
     </div>
   </header>
 
-  <div class="app-wrapper">
-    <!-- Modern Eye-Catching Side-by-Side Category Segmented Tabs -->
-    <div class="tariff-tabs-container">
-      <div class="tariff-tabs-header">
-        <div class="tariff-tabs-title">
-          <i data-lucide="layers" style="width:16px; height:16px;"></i>
-          <span>Select Customer Tariff Classification</span>
+  <main id="authView" aria-labelledby="authTitle">
+    <section class="auth-shell">
+      <div class="auth-story">
+        <a class="auth-brand" href="#" aria-label="ZESA Instant home">
+          <img src="logo.png" alt="">
+          <span><strong>ZESA Instant</strong><span>Direct Meter Top-Up</span></span>
+        </a>
+        <div class="auth-story-copy">
+          <div class="auth-eyebrow"><i data-lucide="zap" aria-hidden="true"></i> Power, made simpler</div>
+          <h1>Your meter.<br>One clear view.</h1>
+          <p>Check your balance, understand your tariff and recharge your prepaid electricity in one secure place.</p>
         </div>
-        <span class="tariff-badge-hint">SI 168/2012 Multi-Class Engine</span>
+        <div class="auth-story-foot"><strong>ZETDC tariff-aware</strong> &nbsp;·&nbsp; Direct account access</div>
       </div>
 
-      <div class="tariff-tabs-grid">
-        <!-- Tab 1: Domestic -->
-        <div class="tariff-tab-card active" onclick="selectDemoUser('1234567890', this)">
-          <div class="tab-icon-wrap">
-            <i data-lucide="home" style="width:20px; height:20px;"></i>
-          </div>
-          <div class="tab-text-wrap">
-            <div class="tab-category-name">Domestic Stepped</div>
-            <div class="tab-category-sub">Residential • $0.05 - $0.25</div>
-          </div>
-          <div class="tab-active-dot"></div>
+      <div class="auth-panel">
+        <h2 id="authTitle">Welcome back</h2>
+        <p class="auth-panel-intro" id="authIntro">Sign in with the meter number linked to your account.</p>
+        <div class="auth-switch" role="tablist" aria-label="Account access">
+          <button type="button" class="active" id="loginTab" role="tab" aria-selected="true" aria-controls="loginForm" onclick="setAuthMode('login')">Log in</button>
+          <button type="button" id="registerTab" role="tab" aria-selected="false" aria-controls="registerForm" onclick="setAuthMode('register')">Create account</button>
         </div>
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
 
-        <!-- Tab 2: Commercial -->
-        <div class="tariff-tab-card" onclick="selectDemoUser('9876543210', this)">
-          <div class="tab-icon-wrap">
-            <i data-lucide="store" style="width:20px; height:20px;"></i>
-          </div>
-          <div class="tab-text-wrap">
-            <div class="tab-category-name">Commercial Low Volt</div>
-            <div class="tab-category-sub">Retail & Clinics • $0.20 flat</div>
-          </div>
-          <div class="tab-active-dot"></div>
-        </div>
-
-        <!-- Tab 3: Industrial & Mining -->
-        <div class="tariff-tab-card" onclick="selectDemoUser('1122334455', this)">
-          <div class="tab-icon-wrap">
-            <i data-lucide="factory" style="width:20px; height:20px;"></i>
-          </div>
-          <div class="tab-text-wrap">
-            <div class="tab-category-name">Mining & Industrial</div>
-            <div class="tab-category-sub">Workshops & Mines • $0.20 flat</div>
-          </div>
-          <div class="tab-active-dot"></div>
-        </div>
-
-        <!-- Tab 4: Agricultural -->
-        <div class="tariff-tab-card" onclick="selectDemoUser('5566778899', this)">
-          <div class="tab-icon-wrap">
-            <i data-lucide="sprout" style="width:20px; height:20px;"></i>
-          </div>
-          <div class="tab-text-wrap">
-            <div class="tab-category-name">Farming & Irrigation</div>
-            <div class="tab-category-sub">Agribusiness • $0.20 flat</div>
-          </div>
-          <div class="tab-active-dot"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Executive Metric Ribbon -->
-    <div class="metric-ribbon">
-      <div class="metric-card">
-        <div class="metric-card-info">
-          <span>Domestic Lifeline</span>
-          <h3>$0.05</h3>
-          <small><i data-lucide="check" style="width:12px; height:12px;"></i> Tier 1: 1st 50 kWh</small>
-        </div>
-        <div class="metric-card-icon" style="background:#E3FCEF; color:#00875A;">
-          <i data-lucide="home"></i>
-        </div>
-      </div>
-
-      <div class="metric-card">
-        <div class="metric-card-info">
-          <span>Domestic Standard</span>
-          <h3>$0.19</h3>
-          <small><i data-lucide="trending-up" style="width:12px; height:12px;"></i> Tier 2: 51 to 300 kWh</small>
-        </div>
-        <div class="metric-card-icon" style="background:#DEEBFF; color:#0052CC;">
-          <i data-lucide="tag"></i>
-        </div>
-      </div>
-
-      <div class="metric-card">
-        <div class="metric-card-info">
-          <span>Commercial & Mining</span>
-          <h3>$0.20</h3>
-          <small><i data-lucide="briefcase" style="width:12px; height:12px;"></i> Low Voltage Prepayment</small>
-        </div>
-        <div class="metric-card-icon" style="background:#FFFAE6; color:#FF8B00;">
-          <i data-lucide="building-2"></i>
-        </div>
-      </div>
-
-      <div class="metric-card">
-        <div class="metric-card-info">
-          <span>Domestic Excess</span>
-          <h3>$0.25</h3>
-          <small><i data-lucide="alert-circle" style="width:12px; height:12px;"></i> Tier 3: Above 300 kWh</small>
-        </div>
-        <div class="metric-card-icon" style="background:#FFEBE6; color:#DE350B;">
-          <i data-lucide="gauge"></i>
-        </div>
-      </div>
-    </div>
-
-    <!-- Main Dashboard Grid -->
-    <div class="dashboard-grid">
-      <!-- Left Column: Direct Purchase Desk -->
-      <div class="glass-card">
-        <div class="section-title-wrap">
-          <div class="section-title">
-            <i data-lucide="shopping-cart" style="color:var(--primary); width:22px; height:22px;"></i>
-            <span>Instant Electricity Purchase</span>
-          </div>
-          <span class="step-badge" id="tariffCategoryBadge">Domestic Stepped (E1.2.2)</span>
-        </div>
-
-        <form id="purchaseForm" onsubmit="handleDirectPurchase(event)">
-          <!-- Meter Number Entry with Auto-Verification -->
+        <form class="auth-form" id="loginForm" onsubmit="handleLogin(event)">
           <div class="field-group">
-            <div class="field-label">
-              <span>Target Prepaid Meter Number</span>
-              <span class="field-hint">Auto-detects registered category & tariff</span>
-            </div>
-            <div class="input-box">
-              <i data-lucide="hash" style="width:20px; height:20px;"></i>
-              <input 
-                type="text" 
-                id="meterNumber" 
-                class="custom-input" 
-                placeholder="Enter 10-digit meter number" 
-                value="1234567890" 
-                required
-                oninput="lookupMeter(this.value)"
-              >
-            </div>
-            <div id="verifiedChip" class="meter-verified-chip">
-              <div class="chip-left">
-                <i data-lucide="check-circle-2" style="color:var(--primary); width:20px; height:20px;"></i>
-                <div class="chip-meta">
-                  <h5 id="verifiedHolder">Verified: admin</h5>
-                  <p id="verifiedAddress">25 Samora Machel Ave, Harare</p>
-                </div>
-              </div>
-              <span style="font-size:0.75rem; font-weight:700; color:var(--primary); font-family:var(--font-mono);" id="verifiedCategory">DOMESTIC</span>
-            </div>
+            <label for="loginMeter">Meter number</label>
+            <input id="loginMeter" name="meter_number" type="text" inputmode="numeric" autocomplete="username" placeholder="Enter your meter number" required>
           </div>
-
-          <!-- Currency Selector -->
           <div class="field-group">
-            <div class="field-label">
-              <span>Select Billing Currency</span>
-            </div>
-            <div class="segmented-control">
-              <button type="button" class="seg-btn active" id="btnUSD" onclick="setCurrency('USD')">
-                <span>🇺🇸 United States Dollar ($)</span>
-              </button>
-              <button type="button" class="seg-btn" id="btnZIG" onclick="setCurrency('ZIG')">
-                <span>🇿🇼 Zimbabwe Gold (ZiG)</span>
-              </button>
-            </div>
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
           </div>
-
-          <!-- Amount Presets & Custom Input -->
-          <div class="field-group">
-            <div class="field-label">
-              <span>Purchase Amount</span>
-              <span class="field-hint" id="currencySymbolHint">Enter custom or select preset</span>
-            </div>
-            <div class="preset-chips" id="presetContainer">
-              <!-- Dynamically populated via JS -->
-            </div>
-            <div class="input-box">
-              <i data-lucide="dollar-sign" id="amountIcon" style="width:20px; height:20px;"></i>
-              <input 
-                type="number" 
-                id="customAmount" 
-                class="custom-input" 
-                placeholder="Enter amount" 
-                value="10" 
-                min="1" 
-                step="any"
-                required
-                oninput="recalculateYield()"
-              >
-            </div>
-          </div>
-
-          <!-- Dynamic Real-Time Calculations Box -->
-          <div class="calc-box">
-            <div class="calc-box-top">
-              <div class="calc-left">
-                <h4>Calculated Units Yield</h4>
-                <p id="calcTariffDesc">Tariff: Domestic Stepped (SI 168/2012)</p>
-              </div>
-              <div class="calc-right">
-                <div class="calc-units" id="calculatedUnitsDisplay">86.49 Units</div>
-                <small style="color:#DEEBFF; font-size:0.72rem;">Credited directly to meter</small>
-              </div>
-            </div>
-            <!-- Dynamic Stepped Tier Yield Breakdown -->
-            <div class="calc-tier-breakdown" id="tierBreakdownList">
-              <div class="tier-breakdown-row">
-                <span>1st 50 kWh @ $0.05 (Lifeline):</span>
-                <strong>50.00 Units</strong>
-              </div>
-              <div class="tier-breakdown-row">
-                <span>51 to 300 kWh @ $0.19 (Standard):</span>
-                <strong>36.49 Units</strong>
-              </div>
-            </div>
-          </div>
-
-          <!-- Payment Channels -->
-          <div class="field-group">
-            <div class="field-label">
-              <span>Select Instant Payment Channel</span>
-            </div>
-            <div class="channel-grid">
-              <label class="channel-option">
-                <input type="radio" name="paymentChannel" value="EcoCash" checked>
-                <div class="channel-card">
-                  <div class="channel-card-icon" style="background:#E3FCEF; color:#00875A;">
-                    <i data-lucide="smartphone"></i>
-                  </div>
-                  <span class="channel-name">EcoCash</span>
-                </div>
-              </label>
-
-              <label class="channel-option">
-                <input type="radio" name="paymentChannel" value="OneMoney">
-                <div class="channel-card">
-                  <div class="channel-card-icon" style="background:#FFFAE6; color:#FF8B00;">
-                    <i data-lucide="radio-tower"></i>
-                  </div>
-                  <span class="channel-name">OneMoney</span>
-                </div>
-              </label>
-
-              <label class="channel-option">
-                <input type="radio" name="paymentChannel" value="InnBucks">
-                <div class="channel-card">
-                  <div class="channel-card-icon" style="background:#DEEBFF; color:#0052CC;">
-                    <i data-lucide="credit-card"></i>
-                  </div>
-                  <span class="channel-name">InnBucks / Card</span>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <!-- Subscriber Phone for Prompt -->
-          <div class="field-group">
-            <div class="field-label">
-              <span>Mobile Number for Payment Authorization</span>
-            </div>
-            <div class="input-box">
-              <i data-lucide="phone" style="width:20px; height:20px;"></i>
-              <input type="tel" id="subscriberPhone" class="custom-input" placeholder="0771234567" value="0771234567" required>
-            </div>
-          </div>
-
-          <!-- Direct Purchase Action -->
-          <button type="submit" class="btn-purchase-direct" id="submitBtn">
-            <i data-lucide="zap" style="width:20px; height:20px;"></i>
-            <span>Confirm & Recharge Meter Now</span>
-          </button>
+          <button class="auth-submit" id="loginSubmit" type="submit"><i data-lucide="log-in" aria-hidden="true"></i><span>Log in to your account</span></button>
         </form>
-      </div>
 
-      <!-- Right Column: Live Meter Telemetry & Tariff Schedule -->
-      <div class="right-column">
-        <!-- Live Meter Account Telemetry Card -->
+        <form class="auth-form" id="registerForm" onsubmit="handleRegister(event)" hidden>
+          <div class="field-group">
+            <label for="registerMeter">Meter number</label>
+            <input id="registerMeter" name="meter_number" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter your meter number" required>
+          </div>
+          <div class="field-group">
+            <label for="registerName">Name</label>
+            <input id="registerName" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
+          </div>
+          <div class="field-group">
+            <label for="registerPhone">Cell number</label>
+            <input id="registerPhone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 077 123 4567" required>
+          </div>
+          <div class="field-group">
+            <label for="registerPassword">Password</label>
+            <input id="registerPassword" name="password" type="password" autocomplete="new-password" placeholder="Create a password" required>
+          </div>
+          <button class="auth-submit" id="registerSubmit" type="submit"><i data-lucide="user-round-plus" aria-hidden="true"></i><span>Create your account</span></button>
+        </form>
+
+        <div class="auth-assurance"><i data-lucide="shield-check" aria-hidden="true"></i><span>Your meter details stay private to your account.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="app-wrapper">
+    <div class="dashboard-heading">
+      <div>
+        <p class="dashboard-eyebrow">ZESA Instant &middot; Account workspace</p>
+        <h2 id="dashboardTitle">Your electricity, at a glance</h2>
+        <p class="dashboard-heading-copy">Manage your meter, understand your tariff and keep every recharge in view.</p>
+      </div>
+      <div class="dashboard-secure-note"><i data-lucide="shield-check" aria-hidden="true"></i><span>Secure meter account</span></div>
+    </div>
+
+    <nav class="dashboard-navigation" role="tablist" aria-label="Dashboard sections" onkeydown="handleDashboardNavKeydown(event)">
+      <button class="dashboard-nav-tab active" id="overviewTab" type="button" role="tab" aria-selected="true" aria-controls="overviewPanel" tabindex="0" data-dashboard-tab="overview" onclick="showDashboardView('overview')"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>Overview</span></button>
+      <button class="dashboard-nav-tab" id="rechargeTab" type="button" role="tab" aria-selected="false" aria-controls="rechargePanel" tabindex="-1" data-dashboard-tab="recharge" onclick="showDashboardView('recharge')"><i data-lucide="zap" aria-hidden="true"></i><span>Recharge</span></button>
+      <button class="dashboard-nav-tab" id="tariffsTab" type="button" role="tab" aria-selected="false" aria-controls="tariffsPanel" tabindex="-1" data-dashboard-tab="tariffs" onclick="showDashboardView('tariffs')"><i data-lucide="receipt-text" aria-hidden="true"></i><span>Tariffs</span></button>
+      <button class="dashboard-nav-tab" id="transactionsTab" type="button" role="tab" aria-selected="false" aria-controls="transactionsPanel" tabindex="-1" data-dashboard-tab="transactions" onclick="showDashboardView('transactions')"><i data-lucide="history" aria-hidden="true"></i><span>Transactions</span></button>
+    </nav>
+
+    <section class="dashboard-panel" id="overviewPanel" role="tabpanel" aria-labelledby="overviewTab" tabindex="0">
+      <div class="overview-layout">
         <div class="account-telemetry-card">
           <div class="telemetry-top">
             <div>
               <div class="telemetry-balance-label">Current Meter Balance</div>
               <div class="telemetry-balance-value" id="cardUnitsBalance">-- Units</div>
             </div>
-            <div class="meter-pill" id="cardMeterBadge">#1234567890</div>
+            <div class="meter-pill" id="cardMeterBadge">#—</div>
           </div>
 
           <div class="telemetry-grid">
             <div class="tele-item">
               <span>Account Holder</span>
-              <strong id="cardAccountName">admin</strong>
+              <strong id="cardAccountName">Account holder</strong>
             </div>
             <div class="tele-item">
               <span>Tariff Plan</span>
@@ -1462,9 +1755,305 @@
             </div>
           </div>
         </div>
+        <aside class="overview-next-step">
+          <div class="overview-action-icon"><i data-lucide="zap" aria-hidden="true"></i></div>
+          <p class="overview-action-kicker">Keep your home powered</p>
+          <h3>Ready for your next top-up?</h3>
+          <p>Choose a currency and amount to credit your linked meter.</p>
+          <button type="button" class="overview-recharge-button" onclick="showDashboardView('recharge')"><span>Recharge this meter</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+          <button type="button" class="overview-recharge-secondary" onclick="showDashboardView('recharge', 'alternate')"><span>Recharge another meter</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+          <button type="button" class="overview-history-link" onclick="showDashboardView('transactions')">View recent transactions <i data-lucide="chevron-right" aria-hidden="true"></i></button>
+        </aside>
+      </div>
+    </section>
 
-        <!-- Official Gazetted Tariffs Schedule Matrix -->
-        <div class="analytics-card">
+    <section class="dashboard-panel" id="rechargePanel" role="tabpanel" aria-labelledby="rechargeTab" tabindex="0" hidden>
+      <div class="view-heading">
+        <div><p class="view-eyebrow">Direct OTA crediting</p><h3 id="rechargeViewTitle">Recharge your meter</h3></div>
+        <p id="rechargeViewCopy">Verified meter details are read-only and bound to your signed-in account.</p>
+      </div>
+      <div class="recharge-layout">
+        <div class="recharge-target-notice" id="alternateMeterNotice" role="status" hidden>
+          <div><strong>Recharging another meter</strong>Enter and verify the meter number below. Your account overview and transaction history remain unchanged.</div>
+          <button type="button" onclick="showDashboardView('recharge', 'own')"><i data-lucide="arrow-left" aria-hidden="true"></i><span>Use my meter</span></button>
+        </div>
+        <div class="glass-card">
+          <div class="section-title-wrap">
+            <div class="section-title">
+              <i data-lucide="shopping-cart" style="color:var(--primary); width:22px; height:22px;"></i>
+              <span>Instant Electricity Purchase</span>
+            </div>
+            <span class="step-badge" id="tariffCategoryBadge">Domestic Stepped (E1.2.2)</span>
+          </div>
+
+          <form id="purchaseForm" onsubmit="handleDirectPurchase(event)">
+            <!-- Meter Number Entry with Auto-Verification -->
+            <div class="field-group">
+              <div class="field-label">
+                <span id="meterNumberLabel">Target Prepaid Meter Number</span>
+                <span class="field-hint" id="meterNumberHint">Your signed-in meter is prefilled and locked</span>
+              </div>
+              <div class="input-box">
+                <i data-lucide="hash" style="width:20px; height:20px;"></i>
+                <input
+                  type="text"
+                  id="meterNumber"
+                  class="custom-input"
+                  placeholder="Enter 10-digit meter number"
+                  value=""
+                  readonly
+                  required
+                  oninput="lookupMeter(this.value)"
+                >
+              </div>
+              <div id="meterLookupStatus" class="meter-lookup-status" role="status" aria-live="polite"></div>
+              <div id="verifiedChip" class="meter-verified-chip" hidden>
+                <div class="chip-left">
+                  <i data-lucide="check-circle-2" style="color:var(--primary); width:20px; height:20px;"></i>
+                  <div class="chip-meta">
+                    <h5 id="verifiedHolder">Verified account holder</h5>
+                    <p id="verifiedAddress">Harare, Zimbabwe</p>
+                  </div>
+                </div>
+                <span style="font-size:0.75rem; font-weight:700; color:var(--primary); font-family:var(--font-mono);" id="verifiedCategory">DOMESTIC</span>
+              </div>
+            </div>
+
+            <!-- Currency Selector -->
+            <div class="field-group">
+              <div class="field-label">
+                <span>Select Billing Currency</span>
+              </div>
+              <div class="segmented-control">
+                <button type="button" class="seg-btn active" id="btnUSD" onclick="setCurrency('USD')">
+                  <span>🇺🇸 United States Dollar ($)</span>
+                </button>
+                <button type="button" class="seg-btn" id="btnZIG" onclick="setCurrency('ZIG')">
+                  <span>🇿🇼 Zimbabwe Gold (ZiG)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Amount Presets & Custom Input -->
+            <div class="field-group">
+              <div class="field-label">
+                <span>Purchase Amount</span>
+                <span class="field-hint" id="currencySymbolHint">Enter custom or select preset</span>
+              </div>
+              <div class="preset-chips" id="presetContainer">
+                <!-- Dynamically populated via JS -->
+              </div>
+              <div class="input-box">
+                <i data-lucide="dollar-sign" id="amountIcon" style="width:20px; height:20px;"></i>
+                <input
+                  type="number"
+                  id="customAmount"
+                  class="custom-input"
+                  placeholder="Enter amount"
+                  value="10"
+                  min="1"
+                  step="any"
+                  required
+                  oninput="recalculateYield()"
+                >
+              </div>
+            </div>
+
+            <!-- Dynamic Real-Time Calculations Box -->
+            <div class="calc-box">
+              <div class="calc-box-top">
+                <div class="calc-left">
+                  <h4>Calculated Units Yield</h4>
+                  <p id="calcTariffDesc">Tariff: Domestic Stepped (SI 168/2012)</p>
+                </div>
+                <div class="calc-right">
+                  <div class="calc-units" id="calculatedUnitsDisplay">86.49 Units</div>
+                  <small style="color:#DEEBFF; font-size:0.72rem;">Credited directly to meter</small>
+                </div>
+              </div>
+              <!-- Dynamic Stepped Tier Yield Breakdown -->
+              <div class="calc-tier-breakdown" id="tierBreakdownList">
+                <div class="tier-breakdown-row">
+                  <span>1st 50 kWh @ $0.05 (Lifeline):</span>
+                  <strong>50.00 Units</strong>
+                </div>
+                <div class="tier-breakdown-row">
+                  <span>51 to 300 kWh @ $0.19 (Standard):</span>
+                  <strong>36.49 Units</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Channels -->
+            <div class="field-group">
+              <div class="field-label">
+                <span>Select Instant Payment Channel</span>
+              </div>
+              <div class="channel-grid">
+                <label class="channel-option">
+                  <input type="radio" name="paymentChannel" value="EcoCash" checked>
+                  <div class="channel-card">
+                    <div class="channel-card-icon" style="background:#E3FCEF; color:#00875A;">
+                      <i data-lucide="smartphone"></i>
+                    </div>
+                    <span class="channel-name">EcoCash</span>
+                  </div>
+                </label>
+
+                <label class="channel-option">
+                  <input type="radio" name="paymentChannel" value="OneMoney">
+                  <div class="channel-card">
+                    <div class="channel-card-icon" style="background:#FFFAE6; color:#FF8B00;">
+                      <i data-lucide="radio-tower"></i>
+                    </div>
+                    <span class="channel-name">OneMoney</span>
+                  </div>
+                </label>
+
+                <label class="channel-option">
+                  <input type="radio" name="paymentChannel" value="InnBucks">
+                  <div class="channel-card">
+                    <div class="channel-card-icon" style="background:#DEEBFF; color:#0052CC;">
+                      <i data-lucide="credit-card"></i>
+                    </div>
+                    <span class="channel-name">InnBucks / Card</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Subscriber Phone for Prompt -->
+            <div class="field-group">
+              <div class="field-label">
+                <span>Mobile Number for Payment Authorization</span>
+              </div>
+              <div class="input-box">
+                <i data-lucide="phone" style="width:20px; height:20px;"></i>
+                <input type="tel" id="subscriberPhone" class="custom-input" placeholder="0771234567" value="0771234567" required>
+              </div>
+            </div>
+
+            <!-- Direct Purchase Action -->
+            <button type="submit" class="btn-purchase-direct" id="submitBtn" disabled>
+              <i data-lucide="zap" style="width:20px; height:20px;"></i>
+              <span>Confirm & Recharge Meter Now</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-panel" id="tariffsPanel" role="tabpanel" aria-labelledby="tariffsTab" tabindex="0" hidden>
+      <div class="view-heading">
+        <div><p class="view-eyebrow">SI 168/2012 &middot; 1 Dec 2023 Gazette</p><h3>Tariffs &amp; classifications</h3></div>
+        <p>Reference rates and tax treatment for prepaid customer categories.</p>
+      </div>
+      <div class="tariff-tabs-container">
+        <div class="tariff-tabs-header">
+          <div class="tariff-tabs-title">
+            <i data-lucide="layers" style="width:16px; height:16px;"></i>
+            <span>Tariff classification guide</span>
+          </div>
+          <span class="tariff-badge-hint">SI 168/2012 Multi-Class Engine</span>
+        </div>
+
+        <div class="tariff-tabs-grid">
+          <!-- Tab 1: Domestic -->
+          <div class="tariff-tab-card">
+            <div class="tab-icon-wrap">
+              <i data-lucide="home" style="width:20px; height:20px;"></i>
+            </div>
+            <div class="tab-text-wrap">
+              <div class="tab-category-name">Domestic Stepped</div>
+              <div class="tab-category-sub">Residential • $0.05 - $0.25</div>
+            </div>
+            <div class="tab-active-dot"></div>
+          </div>
+
+          <!-- Tab 2: Commercial -->
+          <div class="tariff-tab-card">
+            <div class="tab-icon-wrap">
+              <i data-lucide="store" style="width:20px; height:20px;"></i>
+            </div>
+            <div class="tab-text-wrap">
+              <div class="tab-category-name">Commercial Low Volt</div>
+              <div class="tab-category-sub">Retail & Clinics • $0.20 flat</div>
+            </div>
+            <div class="tab-active-dot"></div>
+          </div>
+
+          <!-- Tab 3: Industrial & Mining -->
+          <div class="tariff-tab-card">
+            <div class="tab-icon-wrap">
+              <i data-lucide="factory" style="width:20px; height:20px;"></i>
+            </div>
+            <div class="tab-text-wrap">
+              <div class="tab-category-name">Mining & Industrial</div>
+              <div class="tab-category-sub">Workshops & Mines • $0.20 flat</div>
+            </div>
+            <div class="tab-active-dot"></div>
+          </div>
+
+          <!-- Tab 4: Agricultural -->
+          <div class="tariff-tab-card">
+            <div class="tab-icon-wrap">
+              <i data-lucide="sprout" style="width:20px; height:20px;"></i>
+            </div>
+            <div class="tab-text-wrap">
+              <div class="tab-category-name">Farming & Irrigation</div>
+              <div class="tab-category-sub">Agribusiness • $0.20 flat</div>
+            </div>
+            <div class="tab-active-dot"></div>
+          </div>
+        </div>
+      </div>
+      <div class="metric-ribbon">
+        <div class="metric-card">
+          <div class="metric-card-info">
+            <span>Domestic Lifeline</span>
+            <h3>$0.05</h3>
+            <small><i data-lucide="check" style="width:12px; height:12px;"></i> Tier 1: 1st 50 kWh</small>
+          </div>
+          <div class="metric-card-icon" style="background:#E3FCEF; color:#00875A;">
+            <i data-lucide="home"></i>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-card-info">
+            <span>Domestic Standard</span>
+            <h3>$0.19</h3>
+            <small><i data-lucide="trending-up" style="width:12px; height:12px;"></i> Tier 2: 51 to 300 kWh</small>
+          </div>
+          <div class="metric-card-icon" style="background:#DEEBFF; color:#0052CC;">
+            <i data-lucide="tag"></i>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-card-info">
+            <span>Commercial & Mining</span>
+            <h3>$0.20</h3>
+            <small><i data-lucide="briefcase" style="width:12px; height:12px;"></i> Low Voltage Prepayment</small>
+          </div>
+          <div class="metric-card-icon" style="background:#FFFAE6; color:#FF8B00;">
+            <i data-lucide="building-2"></i>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-card-info">
+            <span>Domestic Excess</span>
+            <h3>$0.25</h3>
+            <small><i data-lucide="alert-circle" style="width:12px; height:12px;"></i> Tier 3: Above 300 kWh</small>
+          </div>
+          <div class="metric-card-icon" style="background:#FFEBE6; color:#DE350B;">
+            <i data-lucide="gauge"></i>
+          </div>
+        </div>
+      </div>
+      <div class="tariff-schedule-layout">
+                <div class="analytics-card">
           <div class="section-title-wrap" style="margin-bottom:10px; padding-bottom:8px;">
             <div class="section-title" style="font-size:1.05rem;">
               <i data-lucide="file-text" style="color:var(--sky); width:18px; height:18px;"></i>
@@ -1473,7 +2062,8 @@
             <span style="font-size:0.72rem; color:var(--text-sub); font-weight:600;">1 Dec 2023 Gazette</span>
           </div>
 
-          <table class="tariff-table">
+          <div class="tariff-table-scroll">
+            <table class="tariff-table">
             <thead>
               <tr>
                 <th>Customer Category</th>
@@ -1508,11 +2098,19 @@
                 <td>6% REA (Zero VAT)</td>
               </tr>
             </tbody>
-          </table>
+            </table>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Recent Top-Up Audit Ledger -->
-        <div class="analytics-card">
+    <section class="dashboard-panel" id="transactionsPanel" role="tabpanel" aria-labelledby="transactionsTab" tabindex="0" hidden>
+      <div class="view-heading">
+        <div><p class="view-eyebrow">Recharge history</p><h3>Your transactions</h3></div>
+        <p>Recent purchases made for your signed-in meter account.</p>
+      </div>
+      <div class="transactions-layout">
+<div class="analytics-card">
           <div class="section-title-wrap" style="margin-bottom:8px; padding-bottom:8px;">
             <div class="section-title" style="font-size:1.05rem;">
               <i data-lucide="clock" style="color:var(--primary); width:18px; height:18px;"></i>
@@ -1527,7 +2125,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 
   <!-- Digital Success Receipt Modal -->
@@ -1546,7 +2144,7 @@
         </div>
         <div class="rcpt-line">
           <span>Meter Number:</span>
-          <strong id="rcptMeter">1234567890</strong>
+          <strong id="rcptMeter">—</strong>
         </div>
         <div class="rcpt-line">
           <span>Tariff Category:</span>
@@ -1579,15 +2177,217 @@
     let activeCurrency = 'USD';
     let currentTariffCategory = 'DOMESTIC_STEPPED';
     let currentMonthlyPurchased = 0.0;
+    let currentUser = null;
+    let purchaseTargetMode = 'own';
+    let verifiedPurchaseTarget = null;
+    let purchaseTariffCategory = 'DOMESTIC_STEPPED';
+    let purchaseMonthlyPurchased = 0.0;
+    let meterLookupSequence = 0;
+    let quoteRequestSequence = 0;
+    let transactionRequestSequence = 0;
+    let purchaseInProgress = false;
+
+
+    function showDashboardView(viewName, targetMode) {
+      if (viewName === 'recharge') setPurchaseTargetMode(targetMode || 'own');
+      const tabs = Array.from(document.querySelectorAll('[data-dashboard-tab]'));
+      const activeTab = tabs.find(tab => tab.dataset.dashboardTab === viewName);
+      const activePanel = document.getElementById(`${viewName}Panel`);
+      if (!activeTab || !activePanel) return;
+
+      tabs.forEach(tab => {
+        const selected = tab === activeTab;
+        tab.classList.toggle('active', selected);
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      document.querySelectorAll('.dashboard-panel').forEach(panel => {
+        panel.hidden = panel !== activePanel;
+      });
+    }
+
+    function updatePurchaseAvailability() {
+      const meterNumber = document.getElementById('meterNumber').value.trim();
+      const verified = verifiedPurchaseTarget &&
+        verifiedPurchaseTarget.meter_number === meterNumber &&
+        (purchaseTargetMode === 'alternate' || meterNumber === (currentUser && currentUser.meter_number));
+      document.getElementById('submitBtn').disabled = !currentUser || !verified || purchaseInProgress;
+    }
+
+    function setMeterLookupStatus(message, type) {
+      const status = document.getElementById('meterLookupStatus');
+      status.textContent = message;
+      status.className = `meter-lookup-status${type ? ` ${type}` : ''}`;
+    }
+
+    function setPurchaseTargetMode(mode) {
+      const input = document.getElementById('meterNumber');
+      const alternate = mode === 'alternate';
+      purchaseTargetMode = alternate ? 'alternate' : 'own';
+      meterLookupSequence += 1;
+      clearTimeout(lookupDebounce);
+      quoteRequestSequence += 1;
+      clearTimeout(quoteDebounce);
+      verifiedPurchaseTarget = null;
+      purchaseTariffCategory = currentTariffCategory;
+      purchaseMonthlyPurchased = currentMonthlyPurchased;
+      input.readOnly = !alternate;
+      input.value = alternate || !currentUser ? '' : currentUser.meter_number;
+      document.getElementById('alternateMeterNotice').hidden = !alternate;
+      document.getElementById('rechargeViewTitle').textContent = alternate ? 'Recharge another meter' : 'Recharge your meter';
+      document.getElementById('rechargeViewCopy').textContent = alternate
+        ? 'Enter a registered meter number and verify its details before continuing.'
+        : 'Verified meter details are read-only and bound to your signed-in account.';
+      document.getElementById('meterNumberHint').textContent = alternate
+        ? 'Enter the number, then wait for its registered details to be verified'
+        : 'Your signed-in meter is prefilled and locked';
+      document.getElementById('verifiedChip').hidden = true;
+      if (alternate) {
+        setMeterLookupStatus('Enter the meter number to check its registered details.', '');
+      } else if (currentUser) {
+        setMeterLookupStatus('Checking your signed-in meter…', 'pending');
+        lookupMeter(input.value);
+      } else {
+        setMeterLookupStatus('', '');
+      }
+      updatePurchaseAvailability();
+      if (alternate) input.focus();
+    }
+
+    function handleDashboardNavKeydown(event) {
+      const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+      if (!keys.includes(event.key)) return;
+      const tabs = Array.from(document.querySelectorAll('[data-dashboard-tab]'));
+      const currentIndex = tabs.indexOf(event.target);
+      if (currentIndex < 0) return;
+      event.preventDefault();
+      let nextIndex = currentIndex;
+      if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabs.length;
+      if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+      if (event.key === 'Home') nextIndex = 0;
+      if (event.key === 'End') nextIndex = tabs.length - 1;
+      tabs[nextIndex].focus();
+      showDashboardView(tabs[nextIndex].dataset.dashboardTab);
+    }
 
     const presetsUSD = [5, 10, 20, 50];
     const presetsZIG = [50, 100, 200, 500];
 
-    function selectDemoUser(meterNum, element) {
-      document.querySelectorAll('.tariff-tab-card').forEach(c => c.classList.remove('active'));
-      element.classList.add('active');
-      document.getElementById('meterNumber').value = meterNum;
-      lookupMeter(meterNum);
+    function setAuthMode(mode) {
+      const registering = mode === 'register';
+      document.getElementById('loginForm').hidden = registering;
+      document.getElementById('registerForm').hidden = !registering;
+      document.getElementById('loginTab').classList.toggle('active', !registering);
+      document.getElementById('registerTab').classList.toggle('active', registering);
+      document.getElementById('loginTab').setAttribute('aria-selected', String(!registering));
+      document.getElementById('registerTab').setAttribute('aria-selected', String(registering));
+      document.getElementById('authTitle').textContent = registering ? 'Create your account' : 'Welcome back';
+      document.getElementById('authIntro').textContent = registering
+        ? 'Set up your account to manage your prepaid meter.'
+        : 'Sign in with the meter number linked to your account.';
+      setAuthMessage('', '');
+    }
+
+    function setAuthMessage(message, type) {
+      const status = document.getElementById('authMessage');
+      status.textContent = message;
+      status.className = `auth-message${type ? ` ${type}` : ''}`;
+    }
+
+    async function submitAuthRequest(form, button, endpoint, payload) {
+      const label = button.querySelector('span').textContent;
+      button.disabled = true;
+      button.querySelector('span').textContent = endpoint === '/api/login' ? 'Signing in…' : 'Creating account…';
+      setAuthMessage('', '');
+      try {
+        const response = await fetch(`${BASE_URL}${endpoint}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          setAuthMessage(data.message || 'We could not complete that request. Please try again.', 'error');
+          return null;
+        }
+        return data;
+      } catch (error) {
+        setAuthMessage('Unable to connect right now. Check your connection and try again.', 'error');
+        return null;
+      } finally {
+        button.disabled = false;
+        button.querySelector('span').textContent = label;
+      }
+    }
+
+    async function handleLogin(event) {
+      event.preventDefault();
+      const result = await submitAuthRequest(
+        event.currentTarget,
+        document.getElementById('loginSubmit'),
+        '/api/login',
+        {
+          meter_number: document.getElementById('loginMeter').value.trim(),
+          password: document.getElementById('loginPassword').value
+        }
+      );
+      if (result) authenticateUser(result);
+    }
+
+    async function handleRegister(event) {
+      event.preventDefault();
+      const result = await submitAuthRequest(
+        event.currentTarget,
+        document.getElementById('registerSubmit'),
+        '/api/register',
+        {
+          meter_number: document.getElementById('registerMeter').value.trim(),
+          name: document.getElementById('registerName').value.trim(),
+          phone: document.getElementById('registerPhone').value.trim(),
+          password: document.getElementById('registerPassword').value
+        }
+      );
+      if (result) {
+        document.getElementById('loginMeter').value = result.meter_number;
+        document.getElementById('loginPassword').value = '';
+        document.getElementById('registerForm').reset();
+        setAuthMode('login');
+        setAuthMessage('Account created. Log in with your meter number and password.', 'success');
+        document.getElementById('loginPassword').focus();
+      }
+    }
+
+    function authenticateUser(user) {
+      currentUser = {
+        meter_number: String(user.meter_number || '').trim(),
+        name: String(user.name || '').trim()
+      };
+      if (!currentUser.meter_number || !currentUser.name) {
+        currentUser = null;
+        return;
+      }
+      localStorage.setItem('zesaInstantUser', JSON.stringify(currentUser));
+      showDashboardView('overview');
+      document.body.classList.add('authenticated');
+      document.getElementById('signedInName').textContent = currentUser.name;
+      transactionRequestSequence += 1;
+      setPurchaseTargetMode('own');
+    }
+
+    function logout() {
+      meterLookupSequence += 1;
+      transactionRequestSequence += 1;
+      localStorage.removeItem('zesaInstantUser');
+      currentUser = null;
+      showDashboardView('overview');
+      document.body.classList.remove('authenticated');
+      document.getElementById('signedInName').textContent = '';
+      setPurchaseTargetMode('own');
+      document.getElementById('loginForm').reset();
+      document.getElementById('registerForm').reset();
+      closeReceiptModal();
+      setAuthMode('login');
+      document.getElementById('loginMeter').focus();
     }
 
     function setCurrency(curr) {
@@ -1623,6 +2423,7 @@
     let quoteDebounce = null;
     function recalculateYield() {
       clearTimeout(quoteDebounce);
+      const requestId = ++quoteRequestSequence;
       quoteDebounce = setTimeout(async () => {
         const amt = parseFloat(document.getElementById('customAmount').value) || 0;
         try {
@@ -1630,14 +2431,15 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              tariff_category: currentTariffCategory,
+              tariff_category: purchaseTariffCategory,
               amount: amt,
               currency: activeCurrency,
-              monthly_units: currentMonthlyPurchased
+              monthly_units: purchaseMonthlyPurchased
             })
           });
           if (res.ok) {
             const data = await res.json();
+            if (requestId !== quoteRequestSequence) return;
             const q = data.quote;
             document.getElementById('calculatedUnitsDisplay').textContent = `${q.units_credited} Units`;
             document.getElementById('calcTariffDesc').textContent = `Category: ${q.category_name} (REA: ${q.rea_levy_percent}%, VAT: ${q.vat_percent}%)`;
@@ -1664,48 +2466,92 @@
     let lookupDebounce = null;
     function lookupMeter(val) {
       clearTimeout(lookupDebounce);
+      quoteRequestSequence += 1;
+      clearTimeout(quoteDebounce);
+      const requestId = ++meterLookupSequence;
+      const meterNumber = String(val || '').trim();
+      const signedInMeter = currentUser && currentUser.meter_number;
+      verifiedPurchaseTarget = null;
+      document.getElementById('verifiedChip').hidden = true;
+      updatePurchaseAvailability();
+      if (!currentUser) {
+        setMeterLookupStatus('', '');
+        return;
+      }
+      if (purchaseTargetMode === 'own' && meterNumber !== signedInMeter) {
+        setMeterLookupStatus('Your signed-in meter number cannot be changed here.', 'error');
+        return;
+      }
+      if (!meterNumber) {
+        setMeterLookupStatus('Enter a meter number to verify it.', '');
+        return;
+      }
+      setMeterLookupStatus('Checking registered meter details…', 'pending');
       lookupDebounce = setTimeout(async () => {
-        if (!val || val.length < 5) return;
+        if (requestId !== meterLookupSequence || !currentUser ||
+            currentUser.meter_number !== signedInMeter ||
+            document.getElementById('meterNumber').value.trim() !== meterNumber ||
+            (purchaseTargetMode === 'own' && meterNumber !== signedInMeter)) return;
         try {
-          const res = await fetch(`${BASE_URL}/api/meter_info/${encodeURIComponent(val)}`);
-          if (res.ok) {
-            const data = await res.json();
-            document.getElementById('verifiedHolder').textContent = `Verified: ${data.username}`;
-            document.getElementById('verifiedAddress').textContent = data.address || 'Harare';
+          const res = await fetch(`${BASE_URL}/api/meter_info/${encodeURIComponent(meterNumber)}`);
+          const data = await res.json();
+          if (requestId !== meterLookupSequence || !currentUser ||
+              currentUser.meter_number !== signedInMeter ||
+              document.getElementById('meterNumber').value.trim() !== meterNumber ||
+              (purchaseTargetMode === 'own' && meterNumber !== signedInMeter)) return;
+          if (!res.ok || !data.success || data.meter_number !== meterNumber) {
+            setMeterLookupStatus(data.message || 'Meter not found. Check the number and try again.', 'error');
+            updatePurchaseAvailability();
+            return;
+          }
+          verifiedPurchaseTarget = data;
+          purchaseTariffCategory = data.tariff_category || 'DOMESTIC_STEPPED';
+          purchaseMonthlyPurchased = Number(data.monthly_purchased_units) || 0;
+          document.getElementById('verifiedHolder').textContent = `Verified: ${data.username}`;
+          document.getElementById('verifiedAddress').textContent = data.address || 'Harare';
+          document.getElementById('verifiedCategory').textContent = data.tariff_category;
+          document.getElementById('tariffCategoryBadge').textContent = data.tariff_name;
+          document.getElementById('verifiedChip').hidden = false;
+          setMeterLookupStatus(`Meter #${meterNumber} verified.`, 'success');
+          recalculateYield();
+
+          if (purchaseTargetMode === 'own' && meterNumber === signedInMeter) {
             document.getElementById('cardUnitsBalance').textContent = `${data.unit_balance} Units`;
             document.getElementById('cardMeterBadge').textContent = `#${data.meter_number}`;
             document.getElementById('cardAccountName').textContent = data.username;
             document.getElementById('cardTariffPlan').textContent = data.tariff_name;
-            document.getElementById('tariffCategoryBadge').textContent = data.tariff_name;
-            document.getElementById('verifiedCategory').textContent = data.tariff_category;
-
             currentTariffCategory = data.tariff_category;
-            currentMonthlyPurchased = data.monthly_purchased_units || 0.0;
+            currentMonthlyPurchased = purchaseMonthlyPurchased;
             document.getElementById('cardMonthlyUnits').textContent = `${currentMonthlyPurchased.toFixed(2)} kWh so far`;
 
-            // Highlight category row in table
             document.querySelectorAll('.tariff-table tr').forEach(r => r.classList.remove('active-tariff'));
             const targetRow = document.getElementById(`row-${data.tariff_category}`);
             if (targetRow) targetRow.classList.add('active-tariff');
 
             const estDays = Math.max(1, Math.round(data.unit_balance / 3.5));
             document.getElementById('cardEstDays').textContent = `~${estDays} Days Left`;
-
-            recalculateYield();
             loadTransactions(data.meter_number);
           }
+          updatePurchaseAvailability();
         } catch (e) {
-          console.error(e);
+          if (requestId === meterLookupSequence) {
+            setMeterLookupStatus('Unable to verify this meter right now. Check your connection and try again.', 'error');
+            updatePurchaseAvailability();
+          }
         }
       }, 350);
     }
 
     async function loadTransactions(meterNum) {
+      if (!currentUser || meterNum !== currentUser.meter_number) return;
+      const requestId = ++transactionRequestSequence;
       const feed = document.getElementById('historyFeed');
       try {
         const res = await fetch(`${BASE_URL}/api/transactions/${encodeURIComponent(meterNum)}`);
         if (res.ok) {
           const data = await res.json();
+          if (requestId !== transactionRequestSequence || !currentUser ||
+              currentUser.meter_number !== meterNum) return;
           if (data.transactions && data.transactions.length > 0) {
             feed.innerHTML = data.transactions.map(t => {
               const dt = new Date(t.timestamp * 1000).toLocaleDateString('en-GB', {
@@ -1739,24 +2585,38 @@
           }
         }
       } catch (err) {
-        feed.innerHTML = `<div style="text-align:center; padding:16px; color:#DE350B; font-size:0.85rem;">Unable to load transaction feed</div>`;
+        if (requestId === transactionRequestSequence && currentUser &&
+            currentUser.meter_number === meterNum) {
+          feed.innerHTML = `<div style="text-align:center; padding:16px; color:#DE350B; font-size:0.85rem;">Unable to load transaction feed</div>`;
+        }
       }
     }
 
     async function handleDirectPurchase(e) {
       e.preventDefault();
+      if (!currentUser) return;
       const meterNum = document.getElementById('meterNumber').value.trim();
+      const signedInMeter = currentUser.meter_number;
+      const targetMode = purchaseTargetMode;
+      const target = verifiedPurchaseTarget;
       const amount = parseFloat(document.getElementById('customAmount').value);
       const phone = document.getElementById('subscriberPhone').value.trim();
       const channel = document.querySelector('input[name="paymentChannel"]:checked').value;
       const btn = document.getElementById('submitBtn');
 
-      if (!meterNum || amount <= 0) {
-        alert('Please specify a valid meter number and recharge amount.');
+      if (!meterNum || !target || target.meter_number !== meterNum ||
+          (targetMode === 'own' && meterNum !== signedInMeter)) {
+        setMeterLookupStatus('Verify the selected meter number before purchasing.', 'error');
+        updatePurchaseAvailability();
+        return;
+      }
+      if (amount <= 0) {
+        alert('Please specify a valid recharge amount.');
         return;
       }
 
-      btn.disabled = true;
+      purchaseInProgress = true;
+      updatePurchaseAvailability();
       btn.innerHTML = `<span>Processing Direct OTA Recharge...</span>`;
 
       try {
@@ -1777,7 +2637,7 @@
           // Fill Receipt
           document.getElementById('rcptRef').textContent = data.reference_id;
           document.getElementById('rcptMeter').textContent = data.meter_number;
-          document.getElementById('rcptTariff').textContent = currentTariffCategory;
+          document.getElementById('rcptTariff').textContent = target.tariff_category || purchaseTariffCategory;
           document.getElementById('rcptUnits').textContent = `+${data.units_credited} kWh`;
           document.getElementById('rcptAmount').textContent = `${data.currency === 'USD' ? '$' : 'ZiG '}${data.amount.toFixed(2)}`;
           document.getElementById('rcptMethod').textContent = channel;
@@ -1786,21 +2646,28 @@
           // Show Receipt Modal
           document.getElementById('receiptModal').classList.add('open');
 
-          // Update Balance
-          document.getElementById('cardUnitsBalance').textContent = `${data.new_balance} Units`;
-          const estDays = Math.max(1, Math.round(data.new_balance / 3.5));
-          document.getElementById('cardEstDays').textContent = `~${estDays} Days Left`;
-          
-          loadTransactions(meterNum);
+          if (currentUser && currentUser.meter_number === signedInMeter &&
+              meterNum === signedInMeter) {
+            document.getElementById('cardUnitsBalance').textContent = `${data.new_balance} Units`;
+            const estDays = Math.max(1, Math.round(data.new_balance / 3.5));
+            document.getElementById('cardEstDays').textContent = `~${estDays} Days Left`;
+            currentMonthlyPurchased += Number(data.units_credited) || 0;
+            if (targetMode === 'own') {
+              purchaseMonthlyPurchased = currentMonthlyPurchased;
+              recalculateYield();
+            }
+            loadTransactions(meterNum);
+          }
         } else {
           alert(data.message || 'Purchase failed.');
         }
       } catch (err) {
         alert('Server connection error. Please try again.');
       } finally {
-        btn.disabled = false;
+        purchaseInProgress = false;
         btn.innerHTML = `<i data-lucide="zap" style="width:20px; height:20px;"></i><span>Confirm & Recharge Meter Now</span>`;
         lucide.createIcons();
+        updatePurchaseAvailability();
       }
     }
 
@@ -1811,7 +2678,13 @@
     window.onload = () => {
       lucide.createIcons();
       renderPresets();
-      lookupMeter('1234567890');
+      try {
+        const storedUser = JSON.parse(localStorage.getItem('zesaInstantUser') || 'null');
+        if (storedUser && storedUser.meter_number && storedUser.name) authenticateUser(storedUser);
+        else localStorage.removeItem('zesaInstantUser');
+      } catch (error) {
+        localStorage.removeItem('zesaInstantUser');
+      }
     };
   </script>
 </body>
